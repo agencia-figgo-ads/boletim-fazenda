@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boletim Diário da Fazenda</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f3ee; color: #1a1a1a; min-height: 100vh; padding: 0 0 32px 0; }
+  .header { background: linear-gradient(135deg, #2d5a27 0%, #3d7a35 100%); color: white; padding: 18px 24px 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  .header-left { display: flex; align-items: center; gap: 12px; }
+  .header-icon { font-size: 28px; line-height: 1; }
+  .header-title { font-size: 17px; font-weight: 700; letter-spacing: -0.3px; }
+  .header-sub { font-size: 12px; opacity: 0.8; margin-top: 2px; }
+  .updated-badge { font-size: 11px; background: rgba(255,255,255,0.18); border-radius: 20px; padding: 4px 10px; opacity: 0.9; }
+  .cotacoes-strip { background: #1e3d1a; color: white; padding: 10px 24px; display: flex; gap: 0; overflow-x: auto; align-items: stretch; }
+  .cotacao-item { display: flex; align-items: center; gap: 10px; padding: 4px 20px 4px 0; margin-right: 20px; border-right: 1px solid rgba(255,255,255,0.15); white-space: nowrap; }
+  .cotacao-item:last-child { border-right: none; }
+  .cotacao-label { opacity: 0.65; font-size: 10px; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 2px; }
+  .cotacao-value { font-weight: 700; font-size: 15px; }
+  .cotacao-delta { font-size: 11px; padding: 2px 7px; border-radius: 4px; margin-left: 2px; }
+  .delta-up { background: rgba(74,222,128,0.2); color: #4ade80; }
+  .delta-down { background: rgba(248,113,113,0.2); color: #f87171; }
+  .delta-neutral { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.55); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 16px 16px 0; max-width: 900px; margin: 0 auto; }
+  .card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+  .card-header { padding: 12px 16px 10px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #f0ede8; }
+  .card-icon { font-size: 17px; }
+  .card-title { font-size: 13px; font-weight: 700; color: #2d5a27; }
+  .card-body { padding: 2px 0; }
+  .news-item { padding: 11px 16px; border-bottom: 1px solid #f5f2ed; }
+  .news-item:last-child { border-bottom: none; }
+  .news-headline { font-size: 13px; font-weight: 600; color: #111; line-height: 1.4; margin-bottom: 5px; }
+  .news-body { font-size: 12px; color: #555; line-height: 1.55; }
+  .news-meta { display: flex; align-items: center; gap: 7px; margin-top: 6px; flex-wrap: wrap; }
+  .news-source { font-size: 10px; color: #aaa; background: #f5f2ed; border-radius: 3px; padding: 2px 6px; }
+  .news-tag { font-size: 10px; font-weight: 600; border-radius: 3px; padding: 2px 7px; }
+  .tag-alta { background: #dcfce7; color: #15803d; }
+  .tag-baixa { background: #fee2e2; color: #b91c1c; }
+  .tag-alerta { background: #fef9c3; color: #92400e; }
+  .tag-info { background: #e0f2fe; color: #0369a1; }
+  .tag-neutro { background: #f1f5f9; color: #475569; }
+  .news-link { font-size: 11px; color: #3d7a35; text-decoration: none; font-weight: 500; margin-left: auto; white-space: nowrap; }
+  .news-link:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="header"><div class="header-left"><div class="header-icon">🌾</div><div><div class="header-title">Boletim Diário da Fazenda</div><div class="header-sub" id="data-hoje"></div></div></div><div class="updated-badge">Atualizado: 26/05/2026 às 07:00</div></div>
+<div class="cotacoes-strip"><div class="cotacao-item"><div><div class="cotacao-label">Boi Gordo · Campo Grande</div><div class="cotacao-value">R$ 341,00/@</div></div><span class="cotacao-delta delta-neutral">estável</span></div><div class="cotacao-item"><div><div class="cotacao-label">Boi Gordo · Dourados</div><div class="cotacao-value">R$ 341,00/@</div></div><span class="cotacao-delta delta-neutral">estável</span></div><div class="cotacao-item"><div><div class="cotacao-label">Vaca Gorda · Campo Grande</div><div class="cotacao-value">R$ 306,50/@</div></div><span class="cotacao-delta delta-neutral">estável</span></div><div class="cotacao-item"><div><div class="cotacao-label">Boi Gordo · B3 dez/26</div><div class="cotacao-value">R$ 360,00/@</div></div><span class="cotacao-delta delta-up">+4,4%</span></div></div>
+<div class="grid"><div class="card"><div class="card-header"><span class="card-icon">🐄</span><span class="card-title">Pecuária</span></div><div class="card-body"><div class="news-item"><div class="news-headline">Relação de troca cai ao menor nível em quase 5 anos</div><div class="news-body">O pecuarista que vende um boi gordo de 20@ passou a comprar apenas 2,04 bezerros em maio — menor marca desde outubro de 2021.</div><div class="news-meta"><span class="news-source">CompreRural</span><span class="news-tag tag-alerta">Atenção: reposição</span><a class="news-link" href="https://www.comprerural.com/bezerro-em-alta-derruba-poder-de-compra-e-relacao-de-troca-cai-para-menor-nivel-em-quase-5-anos" target="_blank">Leia mais →</a></div></div><div class="news-item"><div class="news-headline">Confinamento bovino deve crescer 55% no Brasil em 2026</div><div class="news-body">Mato Grosso pode atingir 1,44 milhão de cabeças confinadas — um dos maiores ciclos de expansão da história.</div><div class="news-meta"><span class="news-source">SouAgro</span><span class="news-tag tag-alta">Positivo p/ venda</span><a class="news-link" href="https://souagro.net/noticia/2026/05/confinamento-bovino-deve-crescer-55-em-2026/" target="_blank">Leia mais →</a></div></div></div></div><div class="card"><div class="card-header"><span class="card-icon">📰</span><span class="card-title">Agronegócio & MS</span></div><div class="card-body"><div class="news-item"><div class="news-headline">Pecuária de cria deve liderar rentabilidade no agro em 2026</div><div class="news-body">Análise aponta a pecuária de cria como o segmento mais rentável do agronegócio brasileiro em 2026, com câmbio favorável e alta do bezerro sustentando margens.</div><div class="news-meta"><span class="news-source">MinutoMT</span><span class="news-tag tag-alta">Favorável</span><a class="news-link" href="https://minutomt.com.br/agro/pecuaria-de-cria-deve-liderar-rentabilidade-no-agronegocio-brasileiro-em-2026/" target="_blank">Leia mais →</a></div></div><div class="news-item"><div class="news-headline">Produção pecuária de MT deve movimentar R$ 42,1 bi em 2026</div><div class="news-body">Crescimento de 6,8% sobre 2025, impulsionado por exportações e preço da arroba.</div><div class="news-meta"><span class="news-source">MT Econômico</span><span class="news-tag tag-alta">Mercado aquecido</span><a class="news-link" href="https://matogrossoeconomico.com.br/agronegocio-mato-grosso/producao-da-pecuaria-de-mato-grosso-deve-movimentar-r-421-bilhoes-em-2026/" target="_blank">Leia mais →</a></div></div></div></div><div class="card"><div class="card-header"><span class="card-icon">🥜</span><span class="card-title">Amendoim</span></div><div class="card-body"><div class="news-item"><div class="news-headline">Produtores investem na cultura e mercado segue valorizado</div><div class="news-body">Expansão da área plantada continua em 2026 com safra prometendo maior lucratividade — contexto favorável para setembro/2026.</div><div class="news-meta"><span class="news-source">Revista Cultivar</span><span class="news-tag tag-alta">Favorável set/26</span><a class="news-link" href="https://revistacultivar.com.br/noticias/produtores-investem-na-cultura-do-amendoim-e-garantem-alta-valorizacao-do-mercado" target="_blank">Leia mais →</a></div></div></div></div><div class="card"><div class="card-header"><span class="card-icon">🌳</span><span class="card-title">Eucalipto & Madeira</span></div><div class="card-body"><div class="news-item"><div class="news-headline">Demanda por celulose faz eucalipto subir 30,6% em um ano</div><div class="news-body">O preço do eucalipto em pé fechou fevereiro/2026 a R$ 152,17/m³ — alta de 30,6% em 12 meses. Expansão das fábricas de celulose no MS é o principal motor.</div><div class="news-meta"><span class="news-source">Remade / Perfil News</span><span class="news-tag tag-alta">+30,6% a.a.</span><a class="news-link" href="https://www.perfilnews.com.br/2026/01/31/demanda-por-celulose-faz-valor-do-eucalipto-subir-306-em-um-ano/" target="_blank">Leia mais →</a></div></div><div class="news-item"><div class="news-headline">Bracell abre megafábrica em Bataguassu/MS — eucalipto +10,7%</div><div class="news-body">Nova unidade da Bracell em Bataguassu amplia demanda regional por madeira. MS caminha para superar MG como maior polo florestal do Brasil.</div><div class="news-meta"><span class="news-source">SINPACEMS</span><span class="news-tag tag-alta">Impacto positivo MS</span><a class="news-link" href="https://sinpacems.org.br/noticias/com-a-chegada-de-megafabricas-preco-do-eucalipto-valoriza-107/" target="_blank">Leia mais →</a></div></div></div></div></div>
+<script>
+  const hoje = new Date();
+  document.getElementById('data-hoje').textContent = 'Ouro Fino & Ouro Verde — ' + hoje.toLocaleDateString('pt-BR', {weekday:'long', day:'2-digit', month:'long', year:'numeric'});
+</script>
+</body>
+</html>
