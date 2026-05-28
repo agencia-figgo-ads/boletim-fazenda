@@ -326,16 +326,20 @@ let VENDAS = [], COMPRAS = [];
 let currentRole = '', currentEmail = '', editingRecord = null;
 
 // ── AUTH ────────────────────────────────────────────────────────────────────
+let _loadingApp = false;
+
 async function doEmailLogin() {
   const email = document.getElementById('l-email').value.trim();
   const pass  = document.getElementById('l-pass').value;
   const btn   = document.getElementById('l-btn');
   document.getElementById('l-err').textContent = '';
   btn.textContent = 'Entrando...'; btn.disabled = true;
-  const { data, error } = await sb.auth.signInWithPassword({ email, password: pass });
-  btn.textContent = 'Entrar'; btn.disabled = false;
-  if (error) { document.getElementById('l-err').textContent = 'E-mail ou senha incorretos.'; return; }
-  await loadAndStart(data.user);
+  const { error } = await sb.auth.signInWithPassword({ email, password: pass });
+  if (error) {
+    btn.textContent = 'Entrar'; btn.disabled = false;
+    document.getElementById('l-err').textContent = 'E-mail ou senha incorretos.';
+  }
+  // onAuthStateChange cuida do resto
 }
 
 async function doGoogleLogin() {
@@ -346,6 +350,7 @@ async function doGoogleLogin() {
 }
 
 async function doLogout() {
+  _loadingApp = false;
   await sb.auth.signOut();
   VENDAS = []; COMPRAS = [];
   destroyAll();
@@ -354,27 +359,44 @@ async function doLogout() {
 }
 
 async function loadAndStart(user) {
-  // fetch role
-  const { data: roleRow } = await sb.from('user_roles').select('role').eq('email', user.email).single();
-  if (!roleRow) { document.getElementById('l-err').textContent = 'Acesso não autorizado.'; await sb.auth.signOut(); return; }
-  currentRole  = roleRow.role;
-  currentEmail = user.email;
-  // load data
-  const [{ data: v }, { data: c }] = await Promise.all([
-    sb.from('vendas').select('*').order('dt', { ascending: false }),
-    sb.from('compras').select('*').order('dt', { ascending: false }),
-  ]);
-  VENDAS   = (v || []).map(r => ({ ...r, dt: r.dt }));
-  COMPRAS  = (c || []).map(r => ({ ...r, q: r.q, fin: r.fin }));
-  startApp();
+  if (_loadingApp) return;
+  _loadingApp = true;
+  try {
+    const { data: roleRow, error: roleErr } = await sb.from('user_roles').select('role').eq('email', user.email).single();
+    if (roleErr || !roleRow) {
+      document.getElementById('l-err').textContent = 'Acesso não autorizado.';
+      const btn = document.getElementById('l-btn');
+      if (btn) { btn.textContent = 'Entrar'; btn.disabled = false; }
+      await sb.auth.signOut();
+      _loadingApp = false;
+      return;
+    }
+    currentRole  = roleRow.role;
+    currentEmail = user.email;
+    const [{ data: v }, { data: c }] = await Promise.all([
+      sb.from('vendas').select('*').order('dt', { ascending: false }),
+      sb.from('compras').select('*').order('dt', { ascending: false }),
+    ]);
+    VENDAS  = (v || []).map(r => ({ ...r, dt: r.dt }));
+    COMPRAS = (c || []).map(r => ({ ...r, q: r.q, fin: r.fin }));
+    startApp();
+  } catch(e) {
+    console.error('loadAndStart error:', e);
+    _loadingApp = false;
+    const btn = document.getElementById('l-btn');
+    if (btn) { btn.textContent = 'Entrar'; btn.disabled = false; }
+    document.getElementById('l-err').textContent = 'Erro ao carregar dados.';
+  }
 }
 
-// Listen for OAuth redirect
+// Único ponto de entrada após auth
 sb.auth.onAuthStateChange(async (event, session) => {
   if ((event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') && session?.user) {
     if (document.getElementById('scr-app').style.display === 'none') {
       await loadAndStart(session.user);
     }
+  } else if (event === 'SIGNED_OUT') {
+    _loadingApp = false;
   }
 });
 
