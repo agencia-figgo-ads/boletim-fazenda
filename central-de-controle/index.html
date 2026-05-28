@@ -154,6 +154,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
       <div id="l-err" style="font-size:11px;color:var(--red);margin:6px 0 2px;min-height:16px"></div>
       <div class="remember-row"><input type="checkbox" id="rem" checked/><label for="rem">Manter conectado</label></div>
       <button id="l-btn" onclick="doEmailLogin()" style="width:100%;background:var(--green);color:#fff;border:none;border-radius:8px;padding:12px;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;margin-top:4px">Entrar</button>
+      <div id="l-status" style="font-size:11px;color:var(--text2);text-align:center;margin-top:8px;min-height:16px"></div>
     </div>
   </div>
 
@@ -327,18 +328,42 @@ let currentRole = '', currentEmail = '', editingRecord = null;
 
 // ── AUTH ────────────────────────────────────────────────────────────────────
 let _loadingApp = false;
+let _loadingTimer = null;
+
+function _setLoginStatus(msg) {
+  const el = document.getElementById('l-status');
+  if (el) el.textContent = msg;
+}
+
+function _resetLoginUI() {
+  _loadingApp = false;
+  if (_loadingTimer) { clearTimeout(_loadingTimer); _loadingTimer = null; }
+  const btn = document.getElementById('l-btn');
+  if (btn) { btn.textContent = 'Entrar'; btn.disabled = false; }
+  _setLoginStatus('');
+}
 
 async function doEmailLogin() {
+  // Se app já está visível, não faz nada
+  if (document.getElementById('scr-app').style.display !== 'none') return;
+  // Reset de estado travado
+  _loadingApp = false;
+  if (_loadingTimer) { clearTimeout(_loadingTimer); _loadingTimer = null; }
+
   const email = document.getElementById('l-email').value.trim();
   const pass  = document.getElementById('l-pass').value;
   const btn   = document.getElementById('l-btn');
   document.getElementById('l-err').textContent = '';
-  btn.textContent = 'Entrando...'; btn.disabled = true;
+  btn.textContent = 'Verificando...'; btn.disabled = true;
+  _setLoginStatus('Conectando ao servidor…');
+
   const { error } = await sb.auth.signInWithPassword({ email, password: pass });
   if (error) {
-    btn.textContent = 'Entrar'; btn.disabled = false;
+    _resetLoginUI();
     document.getElementById('l-err').textContent = 'E-mail ou senha incorretos.';
+    return;
   }
+  _setLoginStatus('Carregando dados da fazenda…');
   // onAuthStateChange cuida do resto
 }
 
@@ -350,7 +375,7 @@ async function doGoogleLogin() {
 }
 
 async function doLogout() {
-  _loadingApp = false;
+  _resetLoginUI();
   await sb.auth.signOut();
   VENDAS = []; COMPRAS = [];
   destroyAll();
@@ -361,31 +386,34 @@ async function doLogout() {
 async function loadAndStart(user) {
   if (_loadingApp) return;
   _loadingApp = true;
+  // Timeout de segurança: reseta após 30s se travar
+  _loadingTimer = setTimeout(() => {
+    _resetLoginUI();
+    document.getElementById('l-err').textContent = 'Tempo esgotado. Tente novamente.';
+  }, 30000);
   try {
     const { data: roleRow, error: roleErr } = await sb.from('user_roles').select('role').eq('email', user.email).single();
     if (roleErr || !roleRow) {
       document.getElementById('l-err').textContent = 'Acesso não autorizado.';
-      const btn = document.getElementById('l-btn');
-      if (btn) { btn.textContent = 'Entrar'; btn.disabled = false; }
       await sb.auth.signOut();
-      _loadingApp = false;
+      _resetLoginUI();
       return;
     }
     currentRole  = roleRow.role;
     currentEmail = user.email;
+    _setLoginStatus('Buscando registros…');
     const [{ data: v }, { data: c }] = await Promise.all([
       sb.from('vendas').select('*').order('dt', { ascending: false }),
       sb.from('compras').select('*').order('dt', { ascending: false }),
     ]);
     VENDAS  = (v || []).map(r => ({ ...r, dt: r.dt }));
     COMPRAS = (c || []).map(r => ({ ...r, q: r.q, fin: r.fin }));
+    if (_loadingTimer) { clearTimeout(_loadingTimer); _loadingTimer = null; }
     startApp();
   } catch(e) {
     console.error('loadAndStart error:', e);
-    _loadingApp = false;
-    const btn = document.getElementById('l-btn');
-    if (btn) { btn.textContent = 'Entrar'; btn.disabled = false; }
-    document.getElementById('l-err').textContent = 'Erro ao carregar dados.';
+    _resetLoginUI();
+    document.getElementById('l-err').textContent = 'Erro ao carregar dados. Tente novamente.';
   }
 }
 
@@ -393,10 +421,11 @@ async function loadAndStart(user) {
 sb.auth.onAuthStateChange(async (event, session) => {
   if ((event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') && session?.user) {
     if (document.getElementById('scr-app').style.display === 'none') {
+      _setLoginStatus('Carregando dados da fazenda…');
       await loadAndStart(session.user);
     }
   } else if (event === 'SIGNED_OUT') {
-    _loadingApp = false;
+    _resetLoginUI();
   }
 });
 
