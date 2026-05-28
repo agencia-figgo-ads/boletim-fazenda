@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
-<title>Central de Controle — Fazendas Ouro Fino &amp; Verde</title>
+<title>Central de Controle â Fazendas Ouro Fino &amp; Verde</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -121,14 +121,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 
 <div class="shell">
 
-  <!-- ── LOGIN ── -->
+  <!-- ââ LOGIN ââ -->
   <div id="scr-login" style="display:flex;flex-direction:column;min-height:100vh">
     <div class="app-bar">
       <div class="app-bar-top">
         <span style="font-size:14px;font-weight:500">Fazendas Ouro Fino &amp; Verde</span>
         <span class="pill"><i class="ti ti-lock" style="font-size:10px"></i> privado</span>
       </div>
-      <div class="app-sub">Iguatemi · MS</div>
+      <div class="app-sub">Iguatemi Â· MS</div>
     </div>
     <div class="login-outer">
       <div style="text-align:center;margin-bottom:24px">
@@ -136,7 +136,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
           <svg width="38" height="46"><use href="#ferro-logo"/></svg>
         </div>
         <div style="font-size:17px;font-weight:500;color:var(--text)">Acessar Central de Controle</div>
-        <div style="font-size:12px;color:var(--text2);margin-top:4px">Acesso restrito à equipe</div>
+        <div style="font-size:12px;color:var(--text2);margin-top:4px">Acesso restrito Ã  equipe</div>
       </div>
       <button class="oauth-btn" onclick="doGoogleLogin()">
         <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.2l6.7-6.7C35.7 2.5 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6c1.8-5.4 6.8-9.8 13.5-9.8z"/><path fill="#4285F4" d="M46.6 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h12.7c-.5 2.9-2.2 5.4-4.7 7.1l7.3 5.7c4.3-4 6.8-9.8 7.3-16.8z"/><path fill="#FBBC05" d="M10.5 28.6A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.7-4.6l-7.8-6A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.1 0 11.3-2 15-5.4l-7.3-5.7c-2 1.4-4.6 2.2-7.7 2.2-6.6 0-12.2-4.5-14.2-10.5l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>
@@ -149,7 +149,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
       </div>
       <div>
         <label style="font-size:12px;color:var(--text2);display:block;margin-bottom:4px">Senha</label>
-        <input id="l-pass" type="password" placeholder="••••••••" style="width:100%;font-size:13px;padding:9px 11px;border-radius:6px;border:0.5px solid var(--border);background:var(--bg);color:var(--text);font-family:inherit" onkeydown="if(event.key==='Enter')doEmailLogin()"/>
+        <input id="l-pass" type="password" placeholder="â¢â¢â¢â¢â¢â¢â¢â¢" style="width:100%;font-size:13px;padding:9px 11px;border-radius:6px;border:0.5px solid var(--border);background:var(--bg);color:var(--text);font-family:inherit" onkeydown="if(event.key==='Enter')doEmailLogin()"/>
       </div>
       <div id="l-err" style="font-size:11px;color:var(--red);margin:6px 0 2px;min-height:16px"></div>
       <div class="remember-row"><input type="checkbox" id="rem" checked/><label for="rem">Manter conectado</label></div>
@@ -158,7 +158,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
     </div>
   </div>
 
-  <!-- ── APP ── -->
+  <!-- ââ APP ââ -->
   <div id="scr-app" style="display:none;flex-direction:column;min-height:100vh">
     <div class="app-bar">
       <div class="app-bar-top">
@@ -176,12 +176,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
     <div class="tab-bar" id="tab-bar"></div>
     <div id="period-bar-wrap" class="period-bar" style="display:none">
       <label>De</label><select id="pStart" onchange="applyPeriod()"></select>
-      <label>Até</label><select id="pEnd" onchange="applyPeriod()"></select>
+      <label>AtÃ©</label><select id="pEnd" onchange="applyPeriod()"></select>
     </div>
 
     <div id="pane-ger" class="body" style="display:none">
       <div class="cards2" id="cards-ger"></div>
-      <div class="sec-label">Movimento no período</div>
+      <div class="sec-label">Movimento no perÃ­odo</div>
       <div class="saldo-row" id="saldo-row"></div>
       <div class="leg"><span><span class="ld" style="background:var(--green)"></span>Acum.</span><span><span class="ld" style="background:var(--blue)"></span>Compras</span><span><span class="ld" style="background:var(--red)"></span>Vendas</span></div>
       <div class="cw" style="height:200px"><canvas id="cGer"></canvas></div>
@@ -196,9 +196,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
     </div>
 
     <div id="pane-vend" class="body" style="display:none">
-      <div class="sec-label">Indicadores médios — período selecionado</div>
+      <div class="sec-label">Indicadores mÃ©dios â perÃ­odo selecionado</div>
       <div class="cards3" id="cards-vend"></div>
-      <div class="sec-label">Evolução por venda — acima de 20 animais</div>
+      <div class="sec-label">EvoluÃ§Ã£o por venda â acima de 20 animais</div>
       <div class="leg">
         <span><span class="ld" style="background:var(--amber)"></span>Arroba</span>
         <span><span class="ld" style="background:var(--blue);border-radius:50%"></span>Peso (kg)</span>
@@ -210,7 +210,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
     <div id="pane-hist" class="body" style="display:none">
       <div class="date-filter">
         <div class="field"><label style="font-size:10px">De</label><input type="date" id="hDs" onchange="renderHist()"/></div>
-        <div class="field"><label style="font-size:10px">Até</label><input type="date" id="hDe" onchange="renderHist()"/></div>
+        <div class="field"><label style="font-size:10px">AtÃ©</label><input type="date" id="hDe" onchange="renderHist()"/></div>
       </div>
       <div class="filter-row">
         <button class="fb on" onclick="setHF('all',this)">Todos</button>
@@ -227,8 +227,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
           <button onclick="closeEdit()" style="background:none;border:none;color:var(--text2);cursor:pointer"><i class="ti ti-x" style="font-size:15px"></i></button>
         </div>
         <div class="frow2"><div class="field"><label>Data</label><input type="date" id="e-dt"/></div><div class="field"><label>Fazenda</label><select id="e-faz"><option value="OF">Ouro Fino</option><option value="OV">Ouro Verde</option></select></div></div>
-        <div class="frow2"><div class="field"><label id="e-dlbl">Destino</label><input type="text" id="e-dest"/></div><div class="field"><label>Cabeças</label><input type="number" id="e-qtd"/></div></div>
-        <div class="frow2"><div class="field"><label>Categoria</label><select id="e-cat"><option>Novilha</option><option>Boi</option></select></div><div class="field"><label>Peso médio (kg)</label><input type="number" id="e-peso"/></div></div>
+        <div class="frow2"><div class="field"><label id="e-dlbl">Destino</label><input type="text" id="e-dest"/></div><div class="field"><label>CabeÃ§as</label><input type="number" id="e-qtd"/></div></div>
+        <div class="frow2"><div class="field"><label>Categoria</label><select id="e-cat"><option>Novilha</option><option>Boi</option></select></div><div class="field"><label>Peso mÃ©dio (kg)</label><input type="number" id="e-peso"/></div></div>
         <div class="frow2" id="e-row-fin"><div class="field"><label>Arroba (R$)</label><input type="number" id="e-arr"/></div><div class="field"><label>Rendimento (%)</label><input type="number" id="e-rend"/></div></div>
         <div class="frow2" id="e-row-pgto"><div class="field"><label>Pagamento</label><select id="e-pgto"><option>Vista</option><option>Prazo</option></select></div><div class="field"><label>Corretor</label><input type="text" id="e-corr"/></div></div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
@@ -249,34 +249,34 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
             <div class="upload-zone" onclick="simulateUpload()">
               <i class="ti ti-cloud-upload" style="font-size:30px;color:var(--text2);display:block;margin-bottom:7px"></i>
               <div style="font-size:13px;font-weight:500">Toque para subir o romaneio</div>
-              <div style="font-size:11px;color:var(--text2);margin-top:3px">PDF ou imagem do frigorífico</div>
+              <div style="font-size:11px;color:var(--text2);margin-top:3px">PDF ou imagem do frigorÃ­fico</div>
               <div style="margin-top:12px;display:inline-flex;align-items:center;gap:5px;background:var(--green);color:#fff;border-radius:6px;padding:8px 15px;font-size:12px;font-weight:500"><i class="ti ti-upload" style="font-size:13px"></i>Selecionar arquivo</div>
             </div>
-            <div style="font-size:11px;color:var(--text2);text-align:center">O sistema extrai os dados automaticamente e pré-preenche o formulário</div>
+            <div style="font-size:11px;color:var(--text2);text-align:center">O sistema extrai os dados automaticamente e prÃ©-preenche o formulÃ¡rio</div>
           </div>
           <div id="rom-result" style="display:none">
             <div class="rom-card">
               <div class="rom-header">
-                <div><div class="rom-title">Romaneio extraído</div><div style="font-size:10px;color:var(--green-md);margin-top:2px">110 NOV CESAR.pdf</div></div>
+                <div><div class="rom-title">Romaneio extraÃ­do</div><div style="font-size:10px;color:var(--green-md);margin-top:2px">110 NOV CESAR.pdf</div></div>
                 <span class="rom-badge"><i class="ti ti-check" style="font-size:10px"></i> lido</span>
               </div>
-              <div class="rom-row"><span class="rom-label">Frigorífico</span><span class="rom-val">Frigmann</span></div>
+              <div class="rom-row"><span class="rom-label">FrigorÃ­fico</span><span class="rom-val">Frigmann</span></div>
               <div class="rom-row"><span class="rom-label">Data de abate</span><span class="rom-val">27/05/2026</span></div>
               <div class="rom-row"><span class="rom-label">Fazenda</span><span class="rom-val">Ouro Fino</span></div>
               <div class="rom-row"><span class="rom-label">Animais</span><span class="rom-val">110 novilhas</span></div>
-              <div class="rom-row"><span class="rom-label">Peso carcaça médio</span><span class="rom-val">206,83 kg</span></div>
-              <div class="rom-row"><span class="rom-label">Arroba média / cab.</span><span class="rom-val">13,79 @</span></div>
-              <div class="rom-row"><span class="rom-label">Preço</span><span class="rom-val">R$ 330,00/@</span></div>
+              <div class="rom-row"><span class="rom-label">Peso carcaÃ§a mÃ©dio</span><span class="rom-val">206,83 kg</span></div>
+              <div class="rom-row"><span class="rom-label">Arroba mÃ©dia / cab.</span><span class="rom-val">13,79 @</span></div>
+              <div class="rom-row"><span class="rom-label">PreÃ§o</span><span class="rom-val">R$ 330,00/@</span></div>
               <div class="rom-row"><span class="rom-label">Valor bruto</span><span class="rom-val">R$ 500.521,92</span></div>
-              <div class="rom-row"><span class="rom-label">Funrural + SENAR</span><span class="rom-val" style="color:var(--red)">− R$ 1.001,04</span></div>
-              <div class="rom-total"><span class="rom-total-label">Valor líquido</span><span class="rom-total-val">R$ 499.520,88</span></div>
+              <div class="rom-row"><span class="rom-label">Funrural + SENAR</span><span class="rom-val" style="color:var(--red)">â R$ 1.001,04</span></div>
+              <div class="rom-total"><span class="rom-total-label">Valor lÃ­quido</span><span class="rom-total-val">R$ 499.520,88</span></div>
             </div>
-            <button class="use-btn" onclick="fillFromRom()"><i class="ti ti-arrow-right" style="font-size:14px"></i>Usar estes dados no formulário</button>
+            <button class="use-btn" onclick="fillFromRom()"><i class="ti ti-arrow-right" style="font-size:14px"></i>Usar estes dados no formulÃ¡rio</button>
             <button onclick="resetUpload()" style="width:100%;background:none;border:none;font-size:11px;color:var(--text2);cursor:pointer;padding:7px;font-family:inherit;margin-top:2px">Subir outro arquivo</button>
           </div>
         </div>
         <div id="mode-man" style="display:none">
-          <p class="sec-label">Tipo de lançamento</p>
+          <p class="sec-label">Tipo de lanÃ§amento</p>
           <div class="type-row">
             <button class="type-btn sel" onclick="setTipo('venda',this)">Venda</button>
             <button class="type-btn" onclick="setTipo('compra',this)">Compra</button>
@@ -284,18 +284,18 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
             <button class="type-btn" onclick="setTipo('nascimento',this)">Nascimento</button>
           </div>
           <div class="frow2"><div class="field"><label>Data</label><input type="date" id="fd"/></div><div class="field"><label>Fazenda</label><select id="ffaz"><option value="OF">Ouro Fino</option><option value="OV">Ouro Verde</option></select></div></div>
-          <div class="frow2" id="row-dest"><div class="field"><label id="dest-label">Destino</label><input type="text" id="fdest" placeholder="Amambai"/></div><div class="field"><label>Cabeças</label><input type="number" id="fqtd" placeholder="110"/></div></div>
-          <div class="frow2" id="row-qtd-only" style="display:none"><div class="field" style="grid-column:span 2"><label>Cabeças</label><input type="number" id="fqtd2" placeholder="5"/></div></div>
-          <div class="frow2"><div class="field"><label>Categoria</label><select id="fcat"><option>Novilha</option><option>Boi</option></select></div><div class="field" id="cell-peso"><label>Peso médio (kg)</label><input type="number" id="fpeso" placeholder="420"/></div></div>
+          <div class="frow2" id="row-dest"><div class="field"><label id="dest-label">Destino</label><input type="text" id="fdest" placeholder="Amambai"/></div><div class="field"><label>CabeÃ§as</label><input type="number" id="fqtd" placeholder="110"/></div></div>
+          <div class="frow2" id="row-qtd-only" style="display:none"><div class="field" style="grid-column:span 2"><label>CabeÃ§as</label><input type="number" id="fqtd2" placeholder="5"/></div></div>
+          <div class="frow2"><div class="field"><label>Categoria</label><select id="fcat"><option>Novilha</option><option>Boi</option></select></div><div class="field" id="cell-peso"><label>Peso mÃ©dio (kg)</label><input type="number" id="fpeso" placeholder="420"/></div></div>
           <div class="frow2" id="row-arr"><div class="field"><label>Arroba (R$)</label><input type="number" id="farr" placeholder="330"/></div><div class="field" id="cell-rend"><label>Rendimento (%)</label><input type="number" id="frend" placeholder="50.0" step="0.1"/></div></div>
           <div class="frow2" id="row-pgto"><div class="field"><label>Pagamento</label><select id="fpgto"><option>Vista</option><option>Prazo</option></select></div><div class="field"><label>Corretor</label><input type="text" id="fcorr" placeholder="Gilberto"/></div></div>
-          <div class="frow2" id="row-obs" style="display:none"><div class="field" style="grid-column:span 2"><label>Observação</label><input type="text" id="fobs" placeholder="Ex: doença, acidente..."/></div></div>
+          <div class="frow2" id="row-obs" style="display:none"><div class="field" style="grid-column:span 2"><label>ObservaÃ§Ã£o</label><input type="text" id="fobs" placeholder="Ex: doenÃ§a, acidente..."/></div></div>
           <button class="save-btn" onclick="showConfirm()"><i class="ti ti-arrow-right" style="font-size:15px"></i>Revisar dados</button>
         </div>
       </div>
       <div id="step-confirm" style="display:none">
         <div class="confirm-box">
-          <div class="confirm-title"><i class="ti ti-check" style="font-size:14px"></i>Confirmar lançamento</div>
+          <div class="confirm-title"><i class="ti ti-check" style="font-size:14px"></i>Confirmar lanÃ§amento</div>
           <div id="confirm-rows"></div>
           <div class="cact">
             <button class="btn-back" onclick="backForm()"><i class="ti ti-arrow-left" style="font-size:12px"></i> Editar</button>
@@ -305,9 +305,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
       </div>
       <div id="step-ok" style="display:none;text-align:center;padding:24px 0">
         <i class="ti ti-circle-check" style="font-size:40px;color:var(--green);display:block;margin-bottom:9px"></i>
-        <div style="font-size:15px;font-weight:500">Lançamento salvo!</div>
+        <div style="font-size:15px;font-weight:500">LanÃ§amento salvo!</div>
         <div style="font-size:12px;color:var(--text2);margin-top:4px">Gravado no Supabase</div>
-        <button class="save-btn" style="margin-top:16px;max-width:190px;margin-left:auto;margin-right:auto" onclick="resetForm()">Novo lançamento</button>
+        <button class="save-btn" style="margin-top:16px;max-width:190px;margin-left:auto;margin-right:auto" onclick="resetForm()">Novo lanÃ§amento</button>
       </div>
     </div>
   </div>
@@ -317,16 +317,33 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script>
-// ── SUPABASE ────────────────────────────────────────────────────────────────
+// ââ SUPABASE ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 const SB_URL = 'https://bfbhdcfijbhhwkxnryla.supabase.co';
 const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJmYmhkY2ZpamJoaHdreG5yeWxhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk4MDI3NjgsImV4cCI6MjA5NTM3ODc2OH0.mOcb9OkMSs9kjiUu830QrTBIJz5IayKZkA4XsvmUjBY';
+
 const sb = supabase.createClient(SB_URL, SB_KEY);
 
-// ── DADOS EM MEMÓRIA (carregados do Supabase) ───────────────────────────────
+// Detecta token travado: testa getSession com timeout de 5s.
+// Se travar, limpa o localStorage e recarrega a pÃ¡gina uma vez.
+(function checkSessionHealth() {
+  if (sessionStorage.getItem('_sbHealthChecked')) return; // jÃ¡ verificou nesta aba
+  sessionStorage.setItem('_sbHealthChecked', '1');
+  const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('TIMEOUT')), 5000));
+  Promise.race([sb.auth.getSession(), timeout]).catch(() => {
+    // Token travado â limpa e recarrega
+    try {
+      Object.keys(localStorage).filter(k => k.startsWith('sb-')).forEach(k => localStorage.removeItem(k));
+    } catch(e) {}
+    sessionStorage.removeItem('_sbHealthChecked');
+    location.reload();
+  });
+})();
+
+// ââ DADOS EM MEMÃRIA (carregados do Supabase) âââââââââââââââââââââââââââââââ
 let VENDAS = [], COMPRAS = [];
 let currentRole = '', currentEmail = '', editingRecord = null;
 
-// ── AUTH ────────────────────────────────────────────────────────────────────
+// ââ AUTH ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 let _loadingApp = false;
 let _loadingTimer = null;
 
@@ -344,7 +361,7 @@ function _resetLoginUI() {
 }
 
 async function doEmailLogin() {
-  // Se app já está visível, não faz nada
+  // Se app jÃ¡ estÃ¡ visÃ­vel, nÃ£o faz nada
   if (document.getElementById('scr-app').style.display !== 'none') return;
   // Reset de estado travado
   _loadingApp = false;
@@ -355,7 +372,7 @@ async function doEmailLogin() {
   const btn   = document.getElementById('l-btn');
   document.getElementById('l-err').textContent = '';
   btn.textContent = 'Verificando...'; btn.disabled = true;
-  _setLoginStatus('Conectando ao servidor…');
+  _setLoginStatus('Conectando ao servidorâ¦');
 
   const { error } = await sb.auth.signInWithPassword({ email, password: pass });
   if (error) {
@@ -363,7 +380,7 @@ async function doEmailLogin() {
     document.getElementById('l-err').textContent = 'E-mail ou senha incorretos.';
     return;
   }
-  _setLoginStatus('Carregando dados da fazenda…');
+  _setLoginStatus('Carregando dados da fazendaâ¦');
   // onAuthStateChange cuida do resto
 }
 
@@ -386,7 +403,7 @@ async function doLogout() {
 async function loadAndStart(user) {
   if (_loadingApp) return;
   _loadingApp = true;
-  // Timeout de segurança: reseta após 30s se travar
+  // Timeout de seguranÃ§a: reseta apÃ³s 30s se travar
   _loadingTimer = setTimeout(() => {
     _resetLoginUI();
     document.getElementById('l-err').textContent = 'Tempo esgotado. Tente novamente.';
@@ -394,14 +411,14 @@ async function loadAndStart(user) {
   try {
     const { data: roleRow, error: roleErr } = await sb.from('user_roles').select('role').eq('email', user.email).single();
     if (roleErr || !roleRow) {
-      document.getElementById('l-err').textContent = 'Acesso não autorizado.';
+      document.getElementById('l-err').textContent = 'Acesso nÃ£o autorizado.';
       await sb.auth.signOut();
       _resetLoginUI();
       return;
     }
     currentRole  = roleRow.role;
     currentEmail = user.email;
-    _setLoginStatus('Buscando registros…');
+    _setLoginStatus('Buscando registrosâ¦');
     const [{ data: v }, { data: c }] = await Promise.all([
       sb.from('vendas').select('*').order('dt', { ascending: false }),
       sb.from('compras').select('*').order('dt', { ascending: false }),
@@ -417,11 +434,11 @@ async function loadAndStart(user) {
   }
 }
 
-// Único ponto de entrada após auth
+// Ãnico ponto de entrada apÃ³s auth
 sb.auth.onAuthStateChange(async (event, session) => {
   if ((event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') && session?.user) {
     if (document.getElementById('scr-app').style.display === 'none') {
-      _setLoginStatus('Carregando dados da fazenda…');
+      _setLoginStatus('Carregando dados da fazendaâ¦');
       await loadAndStart(session.user);
     }
   } else if (event === 'SIGNED_OUT') {
@@ -429,9 +446,9 @@ sb.auth.onAuthStateChange(async (event, session) => {
   }
 });
 
-// ── PERÍODO ─────────────────────────────────────────────────────────────────
+// ââ PERÃODO âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 const ALL_MONTHS = [];
-{ const s = new Date('2024-05-01'), e = new Date('2026-05-01'); let d = new Date(s);
+{ const s = new Date('2024-05-01'); const now = new Date(); const e = new Date(now.getFullYear(), now.getMonth(), 1); let d = new Date(s);
   while (d <= e) { ALL_MONTHS.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`); d.setMonth(d.getMonth()+1); } }
 function mKey(dt) { const d = new Date(dt); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`; }
 function mLabel(k) { const [y,m] = k.split('-'); return ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][+m-1]+'/'+y.slice(2); }
@@ -466,7 +483,7 @@ function filteredData() {
   return { v, c, months, agg, qC, qV, acum: ar.map(x=>x+off), fOV: months.map(m=>Math.round(agg[m].fOV/1e4)/100), fOF: months.map(m=>Math.round(agg[m].fOF/1e4)/100), labels: months.map(mLabel) };
 }
 
-// ── CHARTS ──────────────────────────────────────────────────────────────────
+// ââ CHARTS ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 let charts = {};
 function destroyAll() { Object.values(charts).forEach(c => { try{c&&c.destroy();}catch(e){} }); charts = {}; }
 const CHART_TABS = new Set(['ger','fin','vend']);
@@ -476,9 +493,9 @@ function buildGer() {
   const {v,c,labels,qC,qV,acum} = filteredData();
   const tRec=v.reduce((a,x)=>a+x.total,0), tComp=c.reduce((a,x)=>a+x.fin,0);
   const tQV=v.reduce((a,x)=>a+x.qtd,0), tQC=c.reduce((a,x)=>a+x.q,0), saldo=tQC-tQV;
-  document.getElementById('cards-ger').innerHTML=`<div class="mc"><div class="ml">Rebanho atual</div><div class="mv gc">4.109</div><div class="ms">cabeças mai/2026</div></div><div class="mc"><div class="ml">Resultado</div><div class="mv gc">${fmtR(tRec-tComp)}</div><div class="ms">${tRec>0?((tRec-tComp)/tRec*100).toFixed(1).replace('.',',')+'%':'—'} margem</div></div>`;
+  document.getElementById('cards-ger').innerHTML=`<div class="mc"><div class="ml">Rebanho atual</div><div class="mv gc">4.109</div><div class="ms">cabeÃ§as mai/2026</div></div><div class="mc"><div class="ml">Resultado</div><div class="mv gc">${fmtR(tRec-tComp)}</div><div class="ms">${tRec>0?((tRec-tComp)/tRec*100).toFixed(1).replace('.',',')+'%':'â'} margem</div></div>`;
   const sC=saldo>=0?'#E1F5EE':'#FAECE7',sT=saldo>=0?'#0F6E56':'#712B13',sV=saldo>=0?'#1D9E75':'#D85A30';
-  document.getElementById('saldo-row').innerHTML=`<div class="saldo-card" style="background:#E6F1FB"><div class="sl" style="color:#185FA5">Entradas</div><div class="sv" style="color:#378ADD">+${fmtN(tQC)}</div><div class="ss" style="color:#185FA5">compradas</div></div><div class="saldo-card" style="background:#FAECE7"><div class="sl" style="color:#712B13">Saídas</div><div class="sv" style="color:#D85A30">−${fmtN(tQV)}</div><div class="ss" style="color:#712B13">vendidas</div></div><div class="saldo-card" style="background:${sC}"><div class="sl" style="color:${sT}">Saldo</div><div class="sv" style="color:${sV}">${saldo>=0?'+':''}${fmtN(saldo)}</div><div class="ss" style="color:${sT}">líquido</div></div>`;
+  document.getElementById('saldo-row').innerHTML=`<div class="saldo-card" style="background:#E6F1FB"><div class="sl" style="color:#185FA5">Entradas</div><div class="sv" style="color:#378ADD">+${fmtN(tQC)}</div><div class="ss" style="color:#185FA5">compradas</div></div><div class="saldo-card" style="background:#FAECE7"><div class="sl" style="color:#712B13">SaÃ­das</div><div class="sv" style="color:#D85A30">â${fmtN(tQV)}</div><div class="ss" style="color:#712B13">vendidas</div></div><div class="saldo-card" style="background:${sC}"><div class="sl" style="color:${sT}">Saldo</div><div class="sv" style="color:${sV}">${saldo>=0?'+':''}${fmtN(saldo)}</div><div class="ss" style="color:${sT}">lÃ­quido</div></div>`;
   const ctx=document.getElementById('cGer'); if(!ctx)return;
   charts.ger=new Chart(ctx.getContext('2d'),{type:'bar',data:{labels,datasets:[{type:'line',label:'Acum.',data:acum,borderColor:'#1D9E75',backgroundColor:'rgba(29,158,117,0.1)',borderWidth:2,pointRadius:2,tension:0.3,yAxisID:'yL',order:0},{label:'Compras',data:qC,backgroundColor:'rgba(55,138,221,0.75)',yAxisID:'yR',order:1},{label:'Vendas',data:qV,backgroundColor:'rgba(216,90,48,0.75)',yAxisID:'yR',order:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false,titleFont:{size:9},bodyFont:{size:9}}},scales:{x:{ticks:{font:{size:8},autoSkip:true,maxRotation:45},grid:{display:false}},yL:{position:'left',ticks:{font:{size:8}},grid:{color:'rgba(128,128,128,0.1)'}},yR:{position:'right',grid:{drawOnChartArea:false},ticks:{font:{size:8}}}}}});
 }
@@ -487,7 +504,7 @@ function buildFin() {
   const {v,c,labels,fOV,fOF} = filteredData();
   const tRec=v.reduce((a,x)=>a+x.total,0),tComp=c.reduce((a,x)=>a+x.fin,0),tQV=v.reduce((a,x)=>a+x.qtd,0),tQC=c.reduce((a,x)=>a+x.q,0);
   const avgArr=v.length?v.reduce((a,x)=>a+x.arr,0)/v.length:0, vP=v.filter(x=>x.peso>0), avgP=vP.length?vP.reduce((a,x)=>a+x.peso,0)/vP.length:0;
-  document.getElementById('kpis-fin').innerHTML=`<div class="kpi"><div class="kl">Receita</div><div class="kv gc">${fmtR(tRec)}</div><div class="ksub">${tQV?fmtR(tRec/tQV)+'/cab':'—'}</div></div><div class="kpi"><div class="kl">Custo</div><div class="kv rc">${fmtR(tComp)}</div><div class="ksub">${tQC?fmtR(tComp/tQC)+'/cab':'—'}</div></div><div class="kpi"><div class="kl">Resultado</div><div class="kv gc">${fmtR(tRec-tComp)}</div><div class="ksub">${tRec?((tRec-tComp)/tRec*100).toFixed(1).replace('.',',')+'% marg.':'—'}</div></div><div class="kpi"><div class="kl">Arroba média</div><div class="kv">R$ ${Math.round(avgArr)||'—'}</div><div class="ksub">${avgP?avgP.toFixed(0)+' kg':'—'}</div></div>`;
+  document.getElementById('kpis-fin').innerHTML=`<div class="kpi"><div class="kl">Receita</div><div class="kv gc">${fmtR(tRec)}</div><div class="ksub">${tQV?fmtR(tRec/tQV)+'/cab':'â'}</div></div><div class="kpi"><div class="kl">Custo</div><div class="kv rc">${fmtR(tComp)}</div><div class="ksub">${tQC?fmtR(tComp/tQC)+'/cab':'â'}</div></div><div class="kpi"><div class="kl">Resultado</div><div class="kv gc">${fmtR(tRec-tComp)}</div><div class="ksub">${tRec?((tRec-tComp)/tRec*100).toFixed(1).replace('.',',')+'% marg.':'â'}</div></div><div class="kpi"><div class="kl">Arroba mÃ©dia</div><div class="kv">R$ ${Math.round(avgArr)||'â'}</div><div class="ksub">${avgP?avgP.toFixed(0)+' kg':'â'}</div></div>`;
   const ctx=document.getElementById('cFin'); if(!ctx)return;
   charts.fin=new Chart(ctx.getContext('2d'),{type:'bar',data:{labels,datasets:[{label:'OV',data:fOV,backgroundColor:'rgba(55,138,221,0.8)',stack:'s'},{label:'OF',data:fOF,backgroundColor:'rgba(29,158,117,0.8)',stack:'s'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`R$${c.parsed.y.toFixed(2)}M`}}},scales:{x:{ticks:{font:{size:8},autoSkip:true,maxRotation:45},grid:{display:false}},y:{ticks:{font:{size:8},callback:v=>'R$'+v+'M'},grid:{color:'rgba(128,128,128,0.1)'}}}}});
 }
@@ -496,7 +513,7 @@ function buildVend() {
   const {v} = filteredData();
   const filtered = v.filter(x=>x.qtd>20).sort((a,b)=>a.dt.localeCompare(b.dt));
   const avgArr=filtered.length?filtered.reduce((a,x)=>a+x.arr,0)/filtered.length:0, vP=filtered.filter(x=>x.peso>0), avgP=vP.length?vP.reduce((a,x)=>a+x.peso,0)/vP.length:0, avgVA=filtered.length?filtered.reduce((a,x)=>a+x.total/x.qtd,0)/filtered.length:0;
-  document.getElementById('cards-vend').innerHTML=`<div class="mc" style="border-top:2px solid #378ADD"><div class="ml">Peso médio</div><div class="mv" style="color:#378ADD">${avgP?avgP.toFixed(0)+' kg':'—'}</div><div class="ms">${filtered.length} vendas</div></div><div class="mc" style="border-top:2px solid #BA7517"><div class="ml">Arroba média</div><div class="mv" style="color:#BA7517">R$ ${Math.round(avgArr)||'—'}</div><div class="ms">por @</div></div><div class="mc" style="border-top:2px solid #1D9E75"><div class="ml">R$/animal</div><div class="mv" style="color:#1D9E75">${avgVA?fmtR(avgVA):'—'}</div><div class="ms">média</div></div>`;
+  document.getElementById('cards-vend').innerHTML=`<div class="mc" style="border-top:2px solid #378ADD"><div class="ml">Peso mÃ©dio</div><div class="mv" style="color:#378ADD">${avgP?avgP.toFixed(0)+' kg':'â'}</div><div class="ms">${filtered.length} vendas</div></div><div class="mc" style="border-top:2px solid #BA7517"><div class="ml">Arroba mÃ©dia</div><div class="mv" style="color:#BA7517">R$ ${Math.round(avgArr)||'â'}</div><div class="ms">por @</div></div><div class="mc" style="border-top:2px solid #1D9E75"><div class="ml">R$/animal</div><div class="mv" style="color:#1D9E75">${avgVA?fmtR(avgVA):'â'}</div><div class="ms">mÃ©dia</div></div>`;
   if(!filtered.length)return;
   const vLab=filtered.map(x=>{const d=new Date(x.dt);return`${d.getDate()}/${d.getMonth()+1}/${String(d.getFullYear()).slice(2)}`;});
   const aArr=filtered.map(x=>x.arr),aPeso=filtered.map(x=>x.peso>0?x.peso:null),aVal=filtered.map(x=>Math.round(x.total/x.qtd));
@@ -505,7 +522,7 @@ function buildVend() {
   charts.vend=new Chart(ctx.getContext('2d'),{type:'bar',data:{labels:vLab,datasets:[{type:'line',label:'Arroba',data:aArr,borderColor:'#BA7517',backgroundColor:'transparent',borderWidth:2,pointRadius:2,tension:0.3,yAxisID:'yArr',order:0,borderDash:[4,2]},{type:'line',label:'Peso kg',data:aPeso,borderColor:'#378ADD',backgroundColor:'transparent',borderWidth:2,pointRadius:3,tension:0.3,yAxisID:'yPeso',order:1,pointStyle:'triangle'},{label:'R$/animal',data:aVal,backgroundColor:'rgba(29,158,117,0.65)',yAxisID:'yVal',order:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false,titleFont:{size:9},bodyFont:{size:9},callbacks:{label:c=>{const l=c.dataset.label;return l==='R$/animal'?`R$/animal: R$${c.parsed.y.toLocaleString('pt-BR')}`:l==='Arroba'?`Arroba: R$${c.parsed.y}/@`:`Peso: ${c.parsed.y}kg`;}}}},scales:{x:{ticks:{font:{size:8},autoSkip:true,maxTicksLimit:10,maxRotation:45},grid:{display:false}},yArr:{position:'left',min:Math.max(150,arrMin-25),max:arrMax+25,title:{display:true,text:'R$/@',font:{size:8}},ticks:{font:{size:8},stepSize:20},grid:{color:'rgba(128,128,128,0.1)'}},yPeso:{position:'right',min:Math.max(300,pMin-25),max:pMax+25,title:{display:true,text:'kg',font:{size:8}},ticks:{font:{size:8},stepSize:20},grid:{drawOnChartArea:false}},yVal:{display:false}}}});
 }
 
-// ── HISTÓRICO ────────────────────────────────────────────────────────────────
+// ââ HISTÃRICO ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 let hFilt='all';
 function buildHist() {
   const t=new Date(),th=new Date(t); th.setMonth(t.getMonth()-3);
@@ -519,7 +536,7 @@ function renderHist() {
   const ds=document.getElementById('hDs').value,de=document.getElementById('hDe').value;
   let rows=[
     ...VENDAS.filter(x=>(!ds||x.dt>=ds)&&(!de||x.dt<=de)).map(x=>({...x,tipo:'Venda'})),
-    ...COMPRAS.filter(x=>(!ds||x.dt>=ds)&&(!de||x.dt<=de)).map(x=>({...x,tipo:'Compra',faz:'—',qtd:x.q,total:x.fin,arr:0,peso:0,corr:'',dest:'—',cat:'—',rend:0,pgto:'—'})),
+    ...COMPRAS.filter(x=>(!ds||x.dt>=ds)&&(!de||x.dt<=de)).map(x=>({...x,tipo:'Compra',faz:'â',qtd:x.q,total:x.fin,arr:0,peso:0,corr:'',dest:'â',cat:'â',rend:0,pgto:'â'})),
   ].sort((a,b)=>b.dt.localeCompare(a.dt));
   if(hFilt==='venda') rows=rows.filter(r=>r.tipo==='Venda');
   if(hFilt==='compra') rows=rows.filter(r=>r.tipo==='Compra');
@@ -528,8 +545,8 @@ function renderHist() {
     <tr><td>${r.dt.slice(5).replace('-','/')}</td>
     <td><span style="display:inline-block;padding:1px 6px;border-radius:10px;font-size:10px;background:${r.tipo==='Venda'?'#FAECE7':'#E6F1FB'};color:${r.tipo==='Venda'?'#993C1D':'#185FA5'}">${r.tipo}</span></td>
     <td>${r.faz}</td><td>${fmtN(r.qtd)}</td><td>${fmtR(r.total)}</td>
-    <td>${isAdmin?`<button class="edit-btn" onclick='openEdit(${JSON.stringify({...r,_tipo:r.tipo}).replace(/'/g,"\\'")})'>Editar</button>`:'—'}</td></tr>
-  `).join('')||`<tr><td colspan="6" class="no-data">Sem registros no período</td></tr>`;
+    <td>${isAdmin?`<button class="edit-btn" onclick='openEdit(${JSON.stringify({...r,_tipo:r.tipo}).replace(/'/g,"\\'")})'>Editar</button>`:'â'}</td></tr>
+  `).join('')||`<tr><td colspan="6" class="no-data">Sem registros no perÃ­odo</td></tr>`;
   closeEdit();
 }
 function setHF(f,btn){hFilt=f;document.querySelectorAll('#pane-hist .filter-row .fb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderHist();}
@@ -566,16 +583,16 @@ async function saveEdit() {
 }
 
 async function deleteRecord() {
-  if(!editingRecord||!confirm('Confirmar exclusão?')) return;
+  if(!editingRecord||!confirm('Confirmar exclusÃ£o?')) return;
   const table=editingRecord._tipo==='Compra'?'compras':'vendas';
   const {error}=await sb.from(table).delete().eq('id',editingRecord.id);
   if(error){showToast('Erro: '+error.message);return;}
   if(table==='vendas') VENDAS=VENDAS.filter(v=>v.id!==editingRecord.id);
   else COMPRAS=COMPRAS.filter(c=>c.id!==editingRecord.id);
-  showToast('Excluído!');closeEdit();renderHist();destroyAll();
+  showToast('ExcluÃ­do!');closeEdit();renderHist();destroyAll();
 }
 
-// ── LANÇAMENTO ────────────────────────────────────────────────────────────────
+// ââ LANÃAMENTO ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 let lancMode='rom',tipoAtivo='venda';
 function setMode(m){lancMode=m;document.getElementById('mbRom').classList.toggle('active',m==='rom');document.getElementById('mbMan').classList.toggle('active',m==='man');document.getElementById('mode-rom').style.display=m==='rom'?'':'none';document.getElementById('mode-man').style.display=m==='man'?'':'none';}
 function simulateUpload(){document.getElementById('rom-upload-zone').style.display='none';document.getElementById('rom-result').style.display='';}
@@ -588,14 +605,14 @@ function setTipo(t,btn){
   btn.classList.add('sel');if(t==='compra')btn.classList.add('comp');if(t==='morte')btn.classList.add('mort');if(t==='nascimento')btn.classList.add('nasc');
   const isMN=t==='morte'||t==='nascimento',isC=t==='compra';
   document.getElementById('row-dest').style.display=isMN?'none':'';document.getElementById('row-qtd-only').style.display=isMN?'':'none';document.getElementById('cell-peso').style.display=isMN?'none':'';document.getElementById('row-arr').style.display=isMN?'none':'';document.getElementById('row-pgto').style.display=isMN?'none':'';document.getElementById('row-obs').style.display=isMN?'':'none';document.getElementById('cell-rend').style.display=isC?'none':'';
-  document.getElementById('fcat').innerHTML=isMN?'<option>Macho</option><option>Fêmea</option>':'<option>Novilha</option><option>Boi</option>';
+  document.getElementById('fcat').innerHTML=isMN?'<option>Macho</option><option>FÃªmea</option>':'<option>Novilha</option><option>Boi</option>';
   const dl=document.getElementById('dest-label');if(dl)dl.textContent=isC?'Fornecedor':'Destino';
 }
 
 function showConfirm(){
   const t=tipoAtivo,isMN=t==='morte'||t==='nascimento',isC=t==='compra';
   const qtdVal=isMN?document.getElementById('fqtd2').value:document.getElementById('fqtd').value;
-  const rows=[['Tipo',t.charAt(0).toUpperCase()+t.slice(1)],['Data',document.getElementById('fd').value||'—'],['Fazenda',document.getElementById('ffaz').value],...(!isMN?[['Destino/Fornecedor',document.getElementById('fdest').value||'—']]:[]),['Cabeças',qtdVal||'—'],['Categoria',document.getElementById('fcat').value],...(!isMN?[['Peso médio',(document.getElementById('fpeso').value||'—')+' kg']]:[]),...(!isMN?[['Arroba','R$'+(document.getElementById('farr').value||'—')]]:[]),...(!isMN&&!isC?[['Rendimento',(document.getElementById('frend').value||'—')+'%']]:[]),...(!isMN?[['Pagamento',document.getElementById('fpgto').value]]:[]),...(!isMN?[['Corretor',document.getElementById('fcorr').value||'—']]:[]),...(isMN?[['Obs.',document.getElementById('fobs').value||'—']]:[])];
+  const rows=[['Tipo',t.charAt(0).toUpperCase()+t.slice(1)],['Data',document.getElementById('fd').value||'â'],['Fazenda',document.getElementById('ffaz').value],...(!isMN?[['Destino/Fornecedor',document.getElementById('fdest').value||'â']]:[]),['CabeÃ§as',qtdVal||'â'],['Categoria',document.getElementById('fcat').value],...(!isMN?[['Peso mÃ©dio',(document.getElementById('fpeso').value||'â')+' kg']]:[]),...(!isMN?[['Arroba','R$'+(document.getElementById('farr').value||'â')]]:[]),...(!isMN&&!isC?[['Rendimento',(document.getElementById('frend').value||'â')+'%']]:[]),...(!isMN?[['Pagamento',document.getElementById('fpgto').value]]:[]),...(!isMN?[['Corretor',document.getElementById('fcorr').value||'â']]:[]),...(isMN?[['Obs.',document.getElementById('fobs').value||'â']]:[])];
   document.getElementById('confirm-rows').innerHTML=rows.map(([l,v])=>`<div class="crow2"><span class="cl2">${l}</span><span class="cv2">${v}</span></div>`).join('');
   document.getElementById('step-form').style.display='none';document.getElementById('step-confirm').style.display='';document.getElementById('step-ok').style.display='none';
 }
@@ -617,8 +634,8 @@ async function saveRecord() {
 }
 function resetForm(){document.getElementById('step-form').style.display='';document.getElementById('step-ok').style.display='none';setMode('rom');resetUpload();setTipo('venda',document.querySelector('.type-btn'));}
 
-// ── NAVEGAÇÃO ─────────────────────────────────────────────────────────────────
-const GESTORTABS=[{id:'ger',label:'Geral'},{id:'fin',label:'Financ.'},{id:'vend',label:'Vendas'},{id:'hist',label:'Hist.'},{id:'lanc',label:'Lançar'}];
+// ââ NAVEGAÃÃO âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+const GESTORTABS=[{id:'ger',label:'Geral'},{id:'fin',label:'Financ.'},{id:'vend',label:'Vendas'},{id:'hist',label:'Hist.'},{id:'lanc',label:'LanÃ§ar'}];
 const VIEWERTABS=[{id:'ger',label:'Geral'},{id:'fin',label:'Financ.'},{id:'vend',label:'Vendas'},{id:'hist',label:'Hist.'}];
 
 function setTab(id,btn){
@@ -634,7 +651,7 @@ function startApp(){
   const isAdmin=currentRole==='admin';
   document.getElementById('scr-login').style.display='none';
   document.getElementById('scr-app').style.display='flex';
-  document.getElementById('app-sub').textContent=currentEmail+' — '+(isAdmin?'admin':'visualizador');
+  document.getElementById('app-sub').textContent=currentEmail+' â '+(isAdmin?'admin':'visualizador');
   document.getElementById('role-pill').innerHTML=`<i class="ti ti-${isAdmin?'shield-check':'eye'}" style="font-size:10px"></i> ${isAdmin?'admin':'visualizador'}`;
   const tabs=isAdmin?GESTORTABS:VIEWERTABS;
   document.getElementById('tab-bar').innerHTML=tabs.map((t,i)=>`<button class="t${i===0?' on':''}" onclick="setTab('${t.id}',this)">${t.label}</button>`).join('');
@@ -646,7 +663,7 @@ function startApp(){
   if(fid==='ger')setTimeout(buildGer,150);
 }
 
-// ── TOAST ──────────────────────────────────────────────────────────────────
+// ââ TOAST ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800);}
 </script>
 </body>
